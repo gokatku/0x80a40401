@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>0x80a40401 на Xbox - живой статус DNS и диагностика сети</title>
+  <meta name="description" content="Открытый инструмент диагностики ошибки Xbox 0x80a40401: проверка перехвата UDP/53 у провайдера, IPv6 на роутере и живой статус публичных DNS из Москвы.">
+  <meta property="og:title" content="0x80a40401 на Xbox - живой статус DNS и диагностика сети">
+  <meta property="og:description" content="Проверь за 15 секунд, работает ли публичный DNS из твоей сети и не перехватывает ли провайдер порт 53.">
+  <meta property="og:image" content="https://gokatku.github.io/0x80a40401/assets/hero-0x80a40401.png">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/png" href="./assets/mark-64.png">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1117;
+      --surface: #151b23;
+      --muted: #1c232d;
+      --border: #2a3340;
+      --text: #edf2f7;
+      --sub: #9aa7b8;
+      --accent: #f97316;
+      --ok: #22c55e;
+      --warn: #eab308;
+      --risk: #ef4444;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background:
+        radial-gradient(60% 340px at 50% 0%, rgba(249, 115, 22, 0.11), transparent 72%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: #fb923c; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 32px 20px 64px; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      font-family: var(--mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase;
+      color: var(--sub); margin-bottom: 24px;
+    }
+    .topbar nav { display: flex; gap: 16px; flex-wrap: wrap; }
+    .hero-img {
+      width: 100%; height: auto; display: block; border-radius: 16px;
+      border: 1px solid var(--border); background: var(--surface);
+    }
+    h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.1; margin: 28px 0 12px; letter-spacing: -0.02em; }
+    .lead { color: var(--sub); font-size: 17px; max-width: 680px; margin: 0 0 28px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; margin-bottom: 20px;
+    }
+    .card h2 { margin: 0 0 10px; font-size: 20px; }
+    .meta-line { font-family: var(--mono); font-size: 13px; color: var(--sub); margin-bottom: 14px; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--sub); }
+    td code, pre code { font-family: var(--mono); }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px; padding: 2px 9px;
+      border-radius: 999px; font-family: var(--mono); font-size: 12px; background: var(--muted);
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .dot.ok { background: var(--ok); }
+    .dot.plain { background: var(--warn); }
+    .dot.down { background: var(--risk); }
+    .dot.unknown { background: var(--sub); }
+    .cmd-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      background: #090d12; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; margin: 10px 0 14px; overflow-x: auto;
+    }
+    .cmd-box code { font-family: var(--mono); font-size: 13px; white-space: nowrap; color: #e2e8f0; }
+    .copy-btn {
+      flex-shrink: 0; background: var(--muted); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 12px; font-size: 12px; font-family: var(--mono); cursor: pointer;
+    }
+    .copy-btn:hover { border-color: var(--accent); color: #fff; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-top: 14px; }
+    .mini {
+      background: var(--muted); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+    }
+    .mini img { width: 100%; height: auto; border-radius: 10px; display: block; margin-bottom: 12px; }
+    .mini h3 { margin: 0 0 6px; font-size: 16px; }
+    .mini p { margin: 0; color: var(--sub); font-size: 14px; }
+    footer {
+      margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; gap: 14px; color: var(--sub); font-size: 14px; flex-wrap: wrap;
+    }
+    footer img { width: 44px; height: 44px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topbar">
+      <span>gokatku / 0x80a40401</span>
+      <nav>
+        <a href="https://github.com/gokatku/0x80a40401">GitHub</a>
+        <a href="https://github.com/gokatku/0x80a40401/blob/main/METHODOLOGY.md">Методика</a>
+        <a href="https://github.com/gokatku/0x80a40401/blob/main/providers.md">Провайдеры</a>
+        <a href="https://gokatku.com/kakoy-dns-dlya-xbox-rabotaet">Полный мониторинг</a>
+      </nav>
+    </div>
+
+    <img class="hero-img" src="./assets/hero-0x80a40401.png" alt="Диагностика ошибки Xbox 0x80a40401 и живой статус DNS" width="1280" height="640">
+
+    <h1>0x80a40401 на Xbox: проверь сеть и живые DNS</h1>
+    <p class="lead">
+      Открытые скрипты диагностики домашней сети (перехват UDP/53 провайдером, IPv6 на роутере, реальный TLS-ответ) и живой статус публичных DNS для Xbox из Москвы. Без неподписанных .exe и прав администратора.
+    </p>
+
+    <section class="card">
+      <h2>Живой статус публичных DNS (Москва)</h2>
+      <div id="status-meta" class="meta-line">Загружаем последнюю проверку...</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Сервис</th>
+              <th>Адреса IPv4</th>
+              <th>Статус</th>
+              <th>Задержка</th>
+              <th>Аптайм 24ч</th>
+            </tr>
+          </thead>
+          <tbody id="status-body">
+            <tr><td colspan="5" style="color:var(--sub)">Читаем снимок проверок...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin:14px 0 0;font-size:13px;color:var(--sub)">
+        Только проверяемый факт: резолв <code>xsts.auth.xboxlive.com</code>, проверка ASN (уход с AS Microsoft) и валидный TLS-сертификат Microsoft.
+        Живая лента каждые 5 минут: <a href="https://gokatku.com/kakoy-dns-dlya-xbox-rabotaet">gokatku.com/kakoy-dns-dlya-xbox-rabotaet</a>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Проверка домашней сети за 15 секунд</h2>
+      <p style="margin:0 0 8px;color:var(--sub);font-size:14px">
+        Запускайте на компьютере в той же Wi-Fi/LAN-сети, где стоит консоль. Скрипты открытые (MIT), домашний IP никуда не уходит.
+      </p>
+      <div style="font-family:var(--mono);font-size:12px;color:var(--sub);margin-top:12px">WINDOWS (POWERSHELL)</div>
+      <div class="cmd-box">
+        <code id="cmd-win">irm https://raw.githubusercontent.com/gokatku/0x80a40401/main/probe.ps1 | iex</code>
+        <button class="copy-btn" type="button" data-copy="cmd-win">Копировать</button>
+      </div>
+      <div style="font-family:var(--mono);font-size:12px;color:var(--sub)">MACOS / LINUX (BASH)</div>
+      <div class="cmd-box">
+        <code id="cmd-unix">curl -fsSL https://raw.githubusercontent.com/gokatku/0x80a40401/main/probe.sh | bash</code>
+        <button class="copy-btn" type="button" data-copy="cmd-unix">Копировать</button>
+      </div>
+      <p style="margin:6px 0 0;font-size:13px;color:var(--sub)">
+        Хотите сначала посмотреть код глазами: <a href="https://github.com/gokatku/0x80a40401/blob/main/probe.ps1">probe.ps1</a> ·
+        <a href="https://github.com/gokatku/0x80a40401/blob/main/probe.sh">probe.sh</a>.
+        После прогона можно отправить обезличенный результат в <a href="https://github.com/gokatku/0x80a40401/issues/new?template=provider-report.yml">реестр провайдеров</a>.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Почему вбил DNS, а 0x80a40401 осталась</h2>
+      <div class="grid">
+        <article class="mini">
+          <img src="./assets/router-vs-console.webp" alt="Перехват UDP/53 провайдером или роутером" width="1280" height="640" loading="lazy">
+          <h3>Перехват порта UDP/53</h3>
+          <p>Провайдер или роутер перехватывает запросы на порту 53 и подменяет ответ своим DNS. Тогда ручной ввод адреса на Xbox игнорируется - помогает OpenWrt или <a href="https://gokatku.com/app">клиент без порта 53</a>.</p>
+        </article>
+        <article class="mini">
+          <img src="./assets/ipv6-off.webp" alt="Отключение IPv6 на роутере" width="1280" height="640" loading="lazy">
+          <h3>IPv6-DNS на роутере</h3>
+          <p>Консоль получает IPv6-DNS провайдера и идет мимо прописанных IPv4-адресов. Пошаговые инструкции по роутерам собраны в <a href="https://gokatku.com/ipv6">гайде по IPv6</a>.</p>
+        </article>
+        <article class="mini">
+          <img src="./assets/console-settings.webp" alt="Настройка DNS на консоли без ПК" width="1280" height="640" loading="lazy">
+          <h3>Нет ПК под рукой</h3>
+          <p>Откройте <a href="https://gokatku.com/0x80a40401">разбор 0x80a40401</a> и <a href="https://gokatku.com/status">живой статус Xbox Live и PSN</a> с телефона по домашнему Wi-Fi, чтобы быстро проверить, не лежит ли сам сервис.</p>
+        </article>
+      </div>
+    </section>
+
+    <footer>
+      <img src="./assets/mascot-ok-448.webp" alt="Маскот Го катку?" width="44" height="44">
+      <div>
+        Открытый проект под лицензией MIT. Московский стенд проверок и методику поддерживает команда
+        <a href="https://gokatku.com">Го катку?</a> (умный DNS для Xbox, личный прокси для PS5, OpenWrt и приложение).
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const STATE_TEXT = {
+      ok: "работает",
+      plain: "не уводит вход",
+      down: "не отвечает",
+      unknown: "нет ответа ASN",
+    };
+
+    function fmtMsk(iso) {
+      if (!iso) return "нет данных";
+      const d = new Date(iso);
+      if (Number.isNaN(d.getTime())) return "нет данных";
+      return d.toLocaleString("ru-RU", {
+        timeZone: "Europe/Moscow",
+        day: "2-digit", month: "2-digit", year: "numeric",
+        hour: "2-digit", minute: "2-digit",
+      }) + " МСК";
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function render(data) {
+      const meta = document.getElementById("status-meta");
+      const body = document.getElementById("status-body");
+      meta.textContent = `Проверено из Москвы: ${fmtMsk(data.at)} · работает ${data.ok} из ${data.checked} · цель ${data.target}`;
+      body.innerHTML = data.providers.map((p) => {
+        const name = p.site ? `<a href="https://${esc(p.site)}">${esc(p.name)}</a>` : esc(p.name);
+        const ips = p.us
+          ? '<span style="color:var(--sub)">выдаются в кабинете</span>'
+          : (p.ips || []).map((ip) => `<code>${esc(ip)}</code>`).join(" · ") || "-";
+        const st = p.reference ? "plain" : (p.state || "unknown");
+        const label = p.reference ? "обычный DNS (0x80a40401 не снимает)" : (STATE_TEXT[p.state] || "проверяем");
+        const ms = typeof p.ms === "number" ? `${p.ms} мс` : "-";
+        const up = p.reference ? "-" : (typeof p.uptime24h === "number" ? `${p.uptime24h}%` : "-");
+        return `<tr>
+          <td>${name}</td>
+          <td>${ips}</td>
+          <td><span class="pill"><span class="dot ${esc(st)}"></span>${esc(label)}</span></td>
+          <td><code>${esc(ms)}</code></td>
+          <td><code>${esc(up)}</code></td>
+        </tr>`;
+      }).join("");
+    }
+
+    async function loadStatus() {
+      for (const url of ["https://gokatku.com/api/dns-board", "./status.json"]) {
+        try {
+          const r = await fetch(url, { cache: "no-store" });
+          if (!r.ok) continue;
+          const d = await r.json();
+          if (d && Array.isArray(d.providers)) { render(d); return; }
+        } catch {}
+      }
+      document.getElementById("status-meta").textContent = "Не удалось загрузить статус. Откройте gokatku.com/kakoy-dns-dlya-xbox-rabotaet.";
+    }
+
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const el = document.getElementById(btn.dataset.copy);
+        if (!el) return;
+        try {
+          await navigator.clipboard.writeText(el.textContent.trim());
+          const prev = btn.textContent;
+          btn.textContent = "Скопировано";
+          setTimeout(() => { btn.textContent = prev; }, 1600);
+        } catch {}
+      });
+    });
+
+    loadStatus();
+  </script>
+</body>
+</html>

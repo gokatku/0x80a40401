@@ -1,0 +1,58 @@
+name: Отчёт по провайдеру (UDP/53 и IPv6)
+description: Поделитесь результатом probe.ps1 / probe.sh, чтобы добавить свой провайдер и город в providers.md
+title: "[Провайдер] Город — перехват DNS / IPv6"
+labels:
+  - provider-report
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо! Не вставляйте свой домашний IP-адрес и личные данные — стандартный блок из `probe.ps1` / `probe.sh` уже обезличен.
+  - type: input
+    id: isp
+    attributes:
+      label: Провайдер
+      placeholder: Например, Ростелеком, МТС, Билайн, Дом.ру, Уфанет
+    validations:
+      required: true
+  - type: input
+    id: city
+    attributes:
+      label: Город / регион
+      placeholder: Например, Екатеринбург
+    validations:
+      required: true
+  - type: dropdown
+    id: console
+    attributes:
+      label: Консоль
+      options:
+        - Xbox Series X|S
+        - Xbox One
+        - PlayStation 5
+        - PlayStation 4
+        - Несколько консолей
+    validations:
+      required: true
+  - type: input
+    id: router
+    attributes:
+      label: Модель роутера (если знаете)
+      placeholder: Например, Keenetic Giga, TP-Link Archer AX55, ONT Ростелеком RT-GM-4
+    validations:
+      required: false
+  - type: textarea
+    id: probe_output
+    attributes:
+      label: Вывод скрипта probe.ps1 / probe.sh (обезличенный блок)
+      description: Вставьте блок «Отчёт для GitHub Issue» из консоли. Проверьте, что в тексте нет вашего домашнего IP.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Что в итоге помогло (если удалось войти)
+      placeholder: Например, выключил IPv6 на роутере и прописал DNS X / помог только OpenWrt или клиент через ПК
+    validations:
+      required: false
