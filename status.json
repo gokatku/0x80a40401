@@ -1,0 +1,92 @@
+{
+  "at": "2026-12-06T09:54:54.890Z",
+  "location": "Moscow, RU",
+  "target": "xsts.auth.xboxlive.com",
+  "checked": 4,
+  "ok": 3,
+  "stale": false,
+  "source": "https://gokatku.com/kakoy-dns-dlya-xbox-rabotaet",
+  "providers": [
+    {
+      "id": "gokatku",
+      "name": "Го катку?",
+      "site": "gokatku.com",
+      "ips": [],
+      "state": "ok",
+      "ms": null,
+      "uptime24h": 100,
+      "reference": false,
+      "us": true
+    },
+    {
+      "id": "xbox-dns-ru",
+      "name": "XBox DNS",
+      "site": "xbox-dns.ru",
+      "ips": [
+        "111.88.96.54",
+        "111.88.96.55"
+      ],
+      "state": "ok",
+      "ms": 907,
+      "uptime24h": 99.3,
+      "reference": false,
+      "us": false
+    },
+    {
+      "id": "geohide",
+      "name": "GeoHide DNS",
+      "site": "geohide.ru",
+      "ips": [
+        "159.194.200.33",
+        "193.233.112.67"
+      ],
+      "state": "down",
+      "ms": null,
+      "uptime24h": 0,
+      "reference": false,
+      "us": false
+    },
+    {
+      "id": "comss",
+      "name": "Comss.one DNS",
+      "site": "comss.ru",
+      "ips": [
+        "83.220.169.155",
+        "212.109.195.93"
+      ],
+      "state": "ok",
+      "ms": 5000,
+      "uptime24h": 97.7,
+      "reference": false,
+      "us": false
+    },
+    {
+      "id": "google",
+      "name": "Google Public DNS",
+      "site": "dns.google",
+      "ips": [
+        "8.8.8.8",
+        "8.8.4.4"
+      ],
+      "state": "plain",
+      "ms": 623,
+      "uptime24h": 0,
+      "reference": true,
+      "us": false
+    },
+    {
+      "id": "yandex",
+      "name": "Яндекс DNS",
+      "site": "dns.yandex.ru",
+      "ips": [
+        "77.88.8.8",
+        "77.88.8.1"
+      ],
+      "state": "plain",
+      "ms": 397,
+      "uptime24h": 0,
+      "reference": true,
+      "us": false
+    }
+  ]
+}
