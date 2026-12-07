@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-07T08:10:41.227Z",
+  "at": "2026-12-07T14:29:33.452Z",
   "location": "Moscow, RU",
   "target": "xsts.auth.xboxlive.com",
-  "checked": 3,
-  "ok": 2,
+  "checked": 4,
+  "ok": 3,
   "stale": false,
   "source": "https://gokatku.com/kakoy-dns-dlya-xbox-rabotaet",
   "providers": [
@@ -14,9 +14,10 @@
       "ips": [],
       "state": "ok",
       "ms": null,
-      "uptime24h": 99,
+      "uptime24h": 100,
       "reference": false,
-      "us": true
+      "us": true,
+      "verified": null
     },
     {
       "id": "xbox-dns-ru",
@@ -27,10 +28,11 @@
         "111.88.96.55"
       ],
       "state": "ok",
-      "ms": 748,
-      "uptime24h": 99,
+      "ms": 1097,
+      "uptime24h": 99.5,
       "reference": false,
-      "us": false
+      "us": false,
+      "verified": "2026-12-07"
     },
     {
       "id": "geohide",
@@ -44,7 +46,8 @@
       "ms": null,
       "uptime24h": 0,
       "reference": false,
-      "us": false
+      "us": false,
+      "verified": "2026-10-08"
     },
     {
       "id": "comss",
@@ -54,11 +57,12 @@
         "83.220.169.155",
         "212.109.195.93"
       ],
-      "state": "unknown",
-      "ms": null,
-      "uptime24h": 97.6,
+      "state": "ok",
+      "ms": 5000,
+      "uptime24h": 95.9,
       "reference": false,
-      "us": false
+      "us": false,
+      "verified": "2026-10-08"
     },
     {
       "id": "google",
@@ -68,11 +72,27 @@
         "8.8.8.8",
         "8.8.4.4"
       ],
-      "state": "unknown",
-      "ms": null,
+      "state": "plain",
+      "ms": 593,
       "uptime24h": 0,
       "reference": true,
-      "us": false
+      "us": false,
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "cloudflare",
+      "name": "Cloudflare DNS",
+      "site": "1.1.1.1",
+      "ips": [
+        "1.1.1.1",
+        "1.0.0.1"
+      ],
+      "state": "plain",
+      "ms": 593,
+      "uptime24h": 0,
+      "reference": true,
+      "us": false,
+      "verified": "2026-12-07"
     },
     {
       "id": "yandex",
@@ -82,11 +102,27 @@
         "77.88.8.8",
         "77.88.8.1"
       ],
-      "state": "unknown",
-      "ms": null,
+      "state": "plain",
+      "ms": 592,
       "uptime24h": 0,
       "reference": true,
-      "us": false
+      "us": false,
+      "verified": "2026-12-07"
+    },
+    {
+      "id": "quad9",
+      "name": "Quad9 DNS",
+      "site": "quad9.net",
+      "ips": [
+        "9.9.9.9",
+        "149.112.112.112"
+      ],
+      "state": "plain",
+      "ms": 2399,
+      "uptime24h": 0,
+      "reference": true,
+      "us": false,
+      "verified": "2026-12-07"
     }
   ]
 }
