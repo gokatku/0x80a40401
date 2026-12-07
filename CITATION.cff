@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "0x80a40401: Xbox DNS Live Status (Moscow) & Home Network Diagnostics"
+message: "If you use this dataset or diagnostic scripts, please cite it using the metadata below."
+type: dataset
+authors:
+  - name: "Го катку?"
+    website: "https://gokatku.com/about"
+    email: "hello@gokatku.com"
+repository-code: "https://github.com/gokatku/0x80a40401"
+url: "https://gokatku.github.io/0x80a40401/"
+license: MIT
+version: "1.0.0"
+date-released: "2026-12-07"
+keywords:
+  - 0x80a40401
+  - xbox-live
+  - smart-dns
+  - dns-diagnostics
+  - playstation
+  - russia

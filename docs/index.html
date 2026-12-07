@@ -9,6 +9,52 @@
   <meta property="og:description" content="Проверь за 15 секунд, работает ли публичный DNS из твоей сети и не перехватывает ли провайдер порт 53.">
   <meta property="og:image" content="https://gokatku.github.io/0x80a40401/assets/hero-0x80a40401.png">
   <meta property="og:type" content="website">
+  <link rel="canonical" href="https://gokatku.github.io/0x80a40401/">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Dataset",
+        "@id": "https://gokatku.github.io/0x80a40401/#dataset",
+        "name": "Живой статус публичных DNS для Xbox (0x80a40401) из Москвы",
+        "description": "Регулярные замеры доступности публичных DNS для входа в Xbox Live (xsts.auth.xboxlive.com) из Москвы: статус ok/plain/down/unknown, задержка в мс и аптайм за 24 часа.",
+        "url": "https://gokatku.github.io/0x80a40401/",
+        "isBasedOn": "https://gokatku.com/kakoy-dns-dlya-xbox-rabotaet",
+        "license": "https://opensource.org/licenses/MIT",
+        "inLanguage": "ru",
+        "creator": {
+          "@type": "Organization",
+          "@id": "https://gokatku.com/#org",
+          "name": "Го катку?",
+          "url": "https://gokatku.com"
+        },
+        "distribution": [
+          {
+            "@type": "DataDownload",
+            "encodingFormat": "application/json",
+            "contentUrl": "https://gokatku.github.io/0x80a40401/status.json"
+          }
+        ],
+        "measurementTechnique": "https://github.com/gokatku/0x80a40401/blob/main/METHODOLOGY.md",
+        "spatialCoverage": "Moscow, RU"
+      },
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "0x80a40401 network probe (probe.ps1 / probe.sh)",
+        "codeRepository": "https://github.com/gokatku/0x80a40401",
+        "programmingLanguage": ["PowerShell", "Bash"],
+        "license": "https://opensource.org/licenses/MIT",
+        "author": {
+          "@type": "Organization",
+          "@id": "https://gokatku.com/#org",
+          "name": "Го катку?",
+          "url": "https://gokatku.com"
+        }
+      }
+    ]
+  }
+  </script>
   <link rel="icon" type="image/png" href="./assets/mark-64.png">
   <style>
     :root {
@@ -188,7 +234,7 @@
       <img src="./assets/mascot-ok-448.webp" alt="Маскот Го катку?" width="44" height="44">
       <div>
         Открытый проект под лицензией MIT. Московский стенд проверок и методику поддерживает команда
-        <a href="https://gokatku.com">Го катку?</a> (умный DNS для Xbox, личный прокси для PS5, OpenWrt и приложение).
+        <a href="https://gokatku.com">Го катку?</a> (<a href="https://gokatku.com/about">о сервисе</a>, <a href="https://gokatku.com/gaid">5 способов подключения</a>, <a href="https://gokatku.com/games">каталог игр</a>, <a href="https://gokatku.com/openwrt">OpenWrt</a>). Машинные данные: <a href="./status.json">status.json</a>.
       </div>
     </footer>
   </main>
