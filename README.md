@@ -23,6 +23,7 @@
 | | |
 |---|---|
 | **Живой статус DNS** | Таблица ниже обновляется каждые 6 часов с московского стенда. Проверка идет до `xsts.auth.xboxlive.com`, на этом адресе и спотыкается вход. |
+| **Веб-проверка сети** | [gokatku.com/proverka-seti](https://gokatku.com/proverka-seti): бесплатная диагностика в браузере без регистрации (провайдер, мобильный IP, IPv6 на устройстве, отклик и расширенный шаг для порта 53 и роутера). |
 | **Скрипт проверки сети** | `probe.ps1` и `probe.sh`: ловят перехват DNS провайдером, IPv6 в обход DNS и подмену сертификата. Ставить ничего не надо, права админа не нужны. |
 | **Реестр провайдеров** | [`providers.md`](./providers.md): у каких провайдеров и в каких городах перехватывают DNS. Собираем по обезличенным отчетам. |
 | **Бейдж для форума** | Одна строка Markdown, и в твоей теме на форуме всегда свежий статус. |
@@ -80,7 +81,9 @@
 
 ## Проверка домашней сети за 15 секунд (без .exe)
 
-Запусти с компьютера, подключенного к тому же роутеру, что и консоль.
+> **Не хочешь запускать в терминале?** Открой [веб-проверку сети на gokatku.com/proverka-seti](https://gokatku.com/proverka-seti) с телефона по домашнему Wi-Fi или с ПК без регистрации: браузер покажет провайдера, мобильный IP, IPv6 на устройстве и отклик, а при необходимости выдаст read-only команду на ПК или промпт для ИИ-агента, чтобы проверить порт 53 и роутер.
+
+Для прямого запуска из терминала используй скрипты ниже на компьютере, подключенном к тому же роутеру, что и консоль.
 
 ### Windows (PowerShell)
 
@@ -152,8 +155,8 @@ bash probe.sh
     </td>
     <td width="50%" valign="top">
       <h3>3. Компьютера рядом нет</h3>
-      <p>Скрипт запускается на ПК, но проверить живые адреса и статус самого Xbox Live можно с телефона по Wi-Fi или из браузера Edge на Xbox.</p>
-      <p><b>Как:</b> открой <a href="https://gokatku.com/kakoy-dns-dlya-xbox-rabotaet">таблицу живых DNS</a> (какие адреса работают прямо сейчас) и <a href="https://gokatku.com/status">живой статус Xbox Live и PSN</a>.</p>
+      <p>Скрипт запускается на ПК, но проверить сеть, живые адреса и статус самого Xbox Live можно прямо с телефона по Wi-Fi или из браузера Edge на Xbox.</p>
+      <p><b>Как:</b> запусти <a href="https://gokatku.com/proverka-seti">веб-проверку домашней сети</a> (без регистрации), открой <a href="https://gokatku.com/kakoy-dns-dlya-xbox-rabotaet">таблицу живых DNS</a> и <a href="https://gokatku.com/status">живой статус Xbox Live и PSN</a>.</p>
       <p>Если DNS из таблицы со статусом <code>ok</code> на консоли все равно выдает <code>0x80a40401</code> - почти наверняка сработал пункт 1 или 2.</p>
     </td>
   </tr>
@@ -217,7 +220,7 @@ bash probe.sh
 <img src="./assets/mascot-ok-448.webp" width="56" align="left" alt="">
 
 Репозиторий поддерживает команда [Го катку?](https://gokatku.com). Код открыт по лицензии [MIT](./LICENSE).<br>
-Если провайдер перехватывает DNS и бесплатные адреса не доходят, есть [приложение-шлюз для консоли](https://gokatku.com/app).
+Веб-проверка сети без терминала и регистрации: [gokatku.com/proverka-seti](https://gokatku.com/proverka-seti). Если провайдер перехватывает DNS и бесплатные адреса не доходят, есть [приложение-шлюз для консоли](https://gokatku.com/app).
 
 <br clear="left">
 
@@ -228,6 +231,7 @@ bash probe.sh
 **0x80a40401** is an open diagnostic toolkit for the Xbox Live sign-in error 0x80a40401 that players in Russia hit.
 It publishes a live status board of public DNS resolvers, checked from Moscow every 5 minutes (synced here every 6 hours) against `xsts.auth.xboxlive.com`.
 `probe.ps1` / `probe.sh` detect ISP interception of UDP/53 (via TEST-NET address 203.0.113.53), IPv6 DNS leaks and TLS certificate mismatches.
+A no-signup web check is also available at [gokatku.com/proverka-seti](https://gokatku.com/proverka-seti) (detects ISP/mobile IP, IPv6, latency, and offers a read-only UDP/TCP 53 and router check).
 The scripts need no admin rights, install nothing and never send your home IP anywhere.
 Anonymized reports build a crowd-sourced map of ISPs in [`providers.md`](./providers.md); methodology is in [`METHODOLOGY.md`](./METHODOLOGY.md).
 MIT licensed, maintained by [gokatku.com](https://gokatku.com).
