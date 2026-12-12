@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-11T15:02:33.014Z",
+  "at": "2026-12-12T09:34:02.094Z",
   "location": "Moscow, RU",
   "target": "xsts.auth.xboxlive.com",
   "checked": 4,
-  "ok": 3,
+  "ok": 2,
   "stale": false,
   "source": "https://gokatku.com/kakoy-dns-dlya-xbox-rabotaet",
   "providers": [
@@ -14,7 +14,7 @@
       "ips": [],
       "state": "ok",
       "ms": null,
-      "uptime24h": 97.9,
+      "uptime24h": 96.9,
       "reference": false,
       "us": true,
       "verified": null
@@ -28,8 +28,8 @@
         "111.88.96.55"
       ],
       "state": "ok",
-      "ms": 1190,
-      "uptime24h": 99.3,
+      "ms": 651,
+      "uptime24h": 99.7,
       "reference": false,
       "us": false,
       "verified": "2026-12-07"
@@ -57,9 +57,9 @@
         "83.220.169.155",
         "212.109.195.93"
       ],
-      "state": "ok",
-      "ms": 4048,
-      "uptime24h": 94.7,
+      "state": "down",
+      "ms": null,
+      "uptime24h": 99.3,
       "reference": false,
       "us": false,
       "verified": "2026-10-08"
@@ -73,7 +73,7 @@
         "8.8.4.4"
       ],
       "state": "plain",
-      "ms": 67,
+      "ms": 116,
       "uptime24h": 0,
       "reference": true,
       "us": false,
@@ -88,7 +88,7 @@
         "1.0.0.1"
       ],
       "state": "plain",
-      "ms": 7,
+      "ms": 115,
       "uptime24h": 0,
       "reference": true,
       "us": false,
@@ -103,7 +103,7 @@
         "77.88.8.1"
       ],
       "state": "plain",
-      "ms": 169,
+      "ms": 115,
       "uptime24h": 0,
       "reference": true,
       "us": false,
@@ -118,7 +118,7 @@
         "149.112.112.112"
       ],
       "state": "plain",
-      "ms": 63,
+      "ms": 221,
       "uptime24h": 0,
       "reference": true,
       "us": false,
