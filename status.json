@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-22T13:58:00.851Z",
+  "at": "2026-12-22T23:06:24.954Z",
   "location": "Moscow, RU",
   "target": "xsts.auth.xboxlive.com",
   "checked": 4,
@@ -32,7 +32,7 @@
       "uptime24h": 0,
       "reference": false,
       "us": false,
-      "verified": "2026-12-07"
+      "verified": "2026-12-22"
     },
     {
       "id": "geohide",
@@ -58,8 +58,8 @@
         "212.109.195.93"
       ],
       "state": "ok",
-      "ms": 5001,
-      "uptime24h": 99.3,
+      "ms": 1002,
+      "uptime24h": 97.6,
       "reference": false,
       "us": false,
       "verified": "2026-10-08"
@@ -73,7 +73,7 @@
         "8.8.4.4"
       ],
       "state": "plain",
-      "ms": 57,
+      "ms": 5000,
       "uptime24h": 0,
       "reference": true,
       "us": false,
@@ -88,7 +88,7 @@
         "1.0.0.1"
       ],
       "state": "plain",
-      "ms": 20,
+      "ms": 162,
       "uptime24h": 0,
       "reference": true,
       "us": false,
@@ -103,7 +103,7 @@
         "77.88.8.1"
       ],
       "state": "plain",
-      "ms": 25,
+      "ms": 123,
       "uptime24h": 0,
       "reference": true,
       "us": false,
@@ -118,7 +118,7 @@
         "149.112.112.112"
       ],
       "state": "plain",
-      "ms": 91,
+      "ms": 123,
       "uptime24h": 0,
       "reference": true,
       "us": false,
