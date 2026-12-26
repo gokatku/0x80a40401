@@ -1,9 +1,9 @@
 {
-  "at": "2026-12-25T22:51:11.610Z",
+  "at": "2026-12-26T05:51:10.828Z",
   "location": "Moscow, RU",
   "target": "xsts.auth.xboxlive.com",
-  "checked": 4,
-  "ok": 2,
+  "checked": 3,
+  "ok": 1,
   "stale": false,
   "source": "https://gokatku.com/kakoy-dns-dlya-xbox-rabotaet",
   "providers": [
@@ -12,7 +12,7 @@
       "name": "Го катку?",
       "site": "gokatku.com",
       "ips": [],
-      "state": "ok",
+      "state": null,
       "ms": null,
       "uptime24h": 100,
       "reference": false,
@@ -58,8 +58,8 @@
         "212.109.195.93"
       ],
       "state": "ok",
-      "ms": 640,
-      "uptime24h": 99,
+      "ms": 466,
+      "uptime24h": 99.3,
       "reference": false,
       "us": false,
       "verified": "2026-10-08"
@@ -73,7 +73,7 @@
         "8.8.4.4"
       ],
       "state": "plain",
-      "ms": 60,
+      "ms": 57,
       "uptime24h": 0,
       "reference": true,
       "us": false,
@@ -88,7 +88,7 @@
         "1.0.0.1"
       ],
       "state": "plain",
-      "ms": 39,
+      "ms": 40,
       "uptime24h": 0,
       "reference": true,
       "us": false,
@@ -103,7 +103,7 @@
         "77.88.8.1"
       ],
       "state": "plain",
-      "ms": 39,
+      "ms": 48,
       "uptime24h": 0,
       "reference": true,
       "us": false,
