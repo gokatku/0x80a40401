@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-01T06:53:03.281Z",
+  "at": "2027-01-02T06:15:26.499Z",
   "location": "Moscow, RU",
   "target": "xsts.auth.xboxlive.com",
   "checked": 4,
@@ -58,8 +58,8 @@
         "212.109.195.93"
       ],
       "state": "ok",
-      "ms": 575,
-      "uptime24h": 98.3,
+      "ms": 770,
+      "uptime24h": 99.3,
       "reference": false,
       "us": false,
       "verified": "2026-10-08"
@@ -73,7 +73,7 @@
         "8.8.4.4"
       ],
       "state": "plain",
-      "ms": 213,
+      "ms": 59,
       "uptime24h": 0,
       "reference": true,
       "us": false,
@@ -88,7 +88,7 @@
         "1.0.0.1"
       ],
       "state": "plain",
-      "ms": 39,
+      "ms": 16,
       "uptime24h": 0,
       "reference": true,
       "us": false,
@@ -103,7 +103,7 @@
         "77.88.8.1"
       ],
       "state": "plain",
-      "ms": 37,
+      "ms": 48,
       "uptime24h": 0,
       "reference": true,
       "us": false,
@@ -118,7 +118,7 @@
         "149.112.112.112"
       ],
       "state": "plain",
-      "ms": 21,
+      "ms": 22,
       "uptime24h": 0,
       "reference": true,
       "us": false,
